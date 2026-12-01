@@ -1,3 +1,4 @@
+from functools import reduce
 def get_nums(path: str) -> list[int]:
     with open(path, "r", encoding="utf-8") as f:
         nums = [int(num) for num in f.readlines()]
@@ -10,7 +11,7 @@ def get_most_common(nums: list[int], size=3) -> list[int]:
         if counts.get(num):
             counts[num] += 1
         else:
-            counts[num] = num
+            counts[num] = 1 
     sorted_counts = sorted(counts.items(), key=lambda i: i[1], reverse=True)
 
     most_common = list()
@@ -22,6 +23,8 @@ def main():
     nums = get_nums("./nums.txt")
     nums = get_most_common(nums)
     print(nums)
+    answer = reduce(lambda x, y: x * y, nums) 
+    print(answer)
 
 if __name__ == "__main__":
     main()
